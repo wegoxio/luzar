@@ -60,6 +60,7 @@ export function SustainabilitySection() {
                   alt={pillar.title}
                   fill
                   quality={100}
+                  unoptimized
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 22vw"
                   className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                 />
