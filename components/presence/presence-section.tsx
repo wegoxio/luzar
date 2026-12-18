@@ -3,7 +3,7 @@ import { Reveal } from "../ui/reveal";
 type Office = {
   flag: string;
   country: string;
-  city?: string;
+  city: string;
 };
 
 const OFFICES: Office[] = [
@@ -11,6 +11,16 @@ const OFFICES: Office[] = [
     flag: "\ud83c\uddfb\ud83c\uddea",
     country: "Venezuela",
     city: "Caracas",
+  },
+  {
+    flag: "\ud83c\uddf5\ud83c\udde6",
+    country: "Panamá",
+    city: "Ciudad de Panamá",
+  },
+  {
+    flag: "\ud83c\uddf8\ud83c\uddf4",
+    country: "Colombia",
+    city: "Bogotá",
   },
 ];
 
@@ -41,22 +51,22 @@ export function PresenceSection() {
           </p>
         </Reveal>
 
-        <div className="mt-14 flex justify-center">
+        <div className="mt-14 grid grid-cols-1 overflow-hidden border border-[#E2E5EA] bg-white sm:grid-cols-3">
           {OFFICES.map((office, index) => (
             <Reveal
               key={office.country}
               delayMs={index * 100}
-              className="group w-full min-h-[240px] border border-[#E2E5EA] bg-white px-8 py-11 text-center transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#f8fbfd] hover:shadow-[0_18px_45px_rgba(1,44,100,0.09)] sm:max-w-[33.3333%]"
+              className={`group min-h-[240px] px-8 py-11 text-center transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#f8fbfd] hover:shadow-[0_18px_45px_rgba(1,44,100,0.09)] ${
+                index < OFFICES.length - 1 ? "border-b border-[#E2E5EA] sm:border-b-0 sm:border-r" : ""
+              }`}
             >
               <p className="text-[2rem] leading-none transition-transform duration-500 group-hover:scale-110">{office.flag}</p>
               <h3 className="mt-5 text-[clamp(1.7rem,2vw,2rem)] font-normal leading-none text-[#1F2B40] transition-colors duration-300 group-hover:text-[#00558f]">
                 {office.country}
               </h3>
-              {office.city ? (
-                <p className="mt-6 text-[clamp(0.92rem,0.96vw,1.02rem)] leading-[1.5] text-[#99A1B1]">
-                  {office.city}
-                </p>
-              ) : null}
+              <p className="mt-6 text-[clamp(0.92rem,0.96vw,1.02rem)] leading-[1.5] text-[#99A1B1]">
+                {office.city}
+              </p>
             </Reveal>
           ))}
         </div>
