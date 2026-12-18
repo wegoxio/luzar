@@ -1,38 +1,28 @@
 import { Reveal } from "../ui/reveal";
 
-const OFFICES = [
+type Office = {
+  flag: string;
+  country: string;
+  city?: string;
+};
+
+const OFFICES: Office[] = [
   {
     flag: "\ud83c\uddfb\ud83c\uddea",
     country: "Venezuela",
-    lines: [
-      "Caracas, Venezuela",
-      "Torre Credicard, Piso 15",
-      "Av. Directora El Bosque",
-    ],
-  },
-  {
-    flag: "\ud83c\uddf5\ud83c\udde6",
-    country: "Panamá",
-    lines: [
-      "Ciudad de Panamá, Panamá",
-      "Banco PH Plaza Credicorp",
-      "Oficina 801-4, piso 8, Centro Ciudad",
-    ],
-  },
-  {
-    flag: "\ud83c\udde8\ud83c\uddf4",
-    country: "Colombia",
-    lines: ["Bogotá, Colombia", "Carrera 16 # 93-78", "Torre Seki", "Of. 504"],
+    city: "Caracas",
   },
 ];
 
 const DELIVERY_DESTINATIONS = [
-  { flag: "🇪🇨", country: "Ecuador" },
-  { flag: "🇲🇽", country: "México" },
-  { flag: "🇧🇴", country: "Bolivia" },
-  { flag: "🇨🇱", country: "Chile" },
-  { flag: "🇩🇴", country: "Rep. Dominicana" },
-  { flag: "🇳🇴", country: "Noruega" },
+  { flag: "\ud83c\uddea\ud83c\uddf8", country: "Ecuador" },
+  { flag: "\ud83c\uddf5\ud83c\udde6", country: "Panamá" },
+  { flag: "\ud83c\udde8\ud83c\uddf4", country: "Colombia" },
+  { flag: "\ud83c\uddf2\ud83c\uddfd", country: "México" },
+  { flag: "\ud83c\udde7\ud83c\uddf4", country: "Bolivia" },
+  { flag: "\ud83c\udde8\ud83c\uddf1", country: "Chile" },
+  { flag: "\ud83c\udde9\ud83c\uddf4", country: "Rep. Dominicana" },
+  { flag: "\ud83c\uddf3\ud83c\uddf4", country: "Noruega" },
 ];
 
 export function PresenceSection() {
@@ -51,29 +41,22 @@ export function PresenceSection() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 overflow-hidden border border-[#E2E5EA] bg-white sm:grid-cols-3">
+        <div className="mt-14 flex justify-center">
           {OFFICES.map((office, index) => (
             <Reveal
               key={office.country}
               delayMs={index * 100}
-              className={`group min-h-[240px] px-8 py-11 text-center transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#f8fbfd] hover:shadow-[0_18px_45px_rgba(1,44,100,0.09)] ${
-                index < OFFICES.length - 1 ? "border-b border-[#E2E5EA] sm:border-b-0 sm:border-r" : ""
-              }`}
+              className="group w-full min-h-[240px] border border-[#E2E5EA] bg-white px-8 py-11 text-center transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#f8fbfd] hover:shadow-[0_18px_45px_rgba(1,44,100,0.09)] sm:max-w-[33.3333%]"
             >
               <p className="text-[2rem] leading-none transition-transform duration-500 group-hover:scale-110">{office.flag}</p>
               <h3 className="mt-5 text-[clamp(1.7rem,2vw,2rem)] font-normal leading-none text-[#1F2B40] transition-colors duration-300 group-hover:text-[#00558f]">
                 {office.country}
               </h3>
-              <div className="mt-6 space-y-2">
-                {office.lines.map((line) => (
-                  <p
-                    key={line}
-                    className="text-[clamp(0.92rem,0.96vw,1.02rem)] leading-[1.5] text-[#99A1B1]"
-                  >
-                    {line}
-                  </p>
-                ))}
-              </div>
+              {office.city ? (
+                <p className="mt-6 text-[clamp(0.92rem,0.96vw,1.02rem)] leading-[1.5] text-[#99A1B1]">
+                  {office.city}
+                </p>
+              ) : null}
             </Reveal>
           ))}
         </div>
@@ -84,7 +67,7 @@ export function PresenceSection() {
           </h3>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-2 overflow-hidden border-l border-t border-[#E2E5EA] bg-white sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-8 grid grid-cols-2 border-l border-t border-[#E2E5EA] bg-white sm:grid-cols-4">
           {DELIVERY_DESTINATIONS.map((destination, index) => (
             <Reveal
               key={destination.country}
